@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model IdentitySnapshot {
+  id           Int      @id @default(autoincrement())
+  principal    String   @unique
+  systemName   String   // AWS, Okta, ERP, GitHub
+  roles        String   // comma-separated roles
+  daysInactive Int      @default(0)
+  riskFlag     String   @default("NONE") // NONE | DORMANT | SOD_CONFLICT | EXCESSIVE
+  status       String   @default("ACTIVE") // ACTIVE | REVOKED
+}
