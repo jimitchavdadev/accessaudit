@@ -23,5 +23,6 @@
     "@angular/compiler-cli": "^19.1.0",
     "@playwright/test": "^1.49.1",
     "typescript": "~5.7.2"
-  }
+  },
+  "license": "Apache-2.0"
 }
