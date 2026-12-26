@@ -193,3 +193,7 @@ Default local credentials: `admin` / `AdminPass#2026` (or `reviewer` / `Reviewer
 
 1. Branch from `dev` and keep source files `<= 200` lines.
 2. Run `npm test`, `npm run build`, and `npx playwright test` before opening a PR.
+
+## License
+
+Copyright 2026 Jimit Chavda. Licensed under the [Apache License, Version 2.0](LICENSE).
