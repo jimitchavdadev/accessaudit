@@ -3,6 +3,8 @@ import { BullModule } from '@nestjs/bullmq';
 import { PrismaModule } from './prisma.module';
 import { AuditController } from './audit.controller';
 import { AuditService } from './audit.service';
+import { CampaignProcessor } from './campaign.processor';
+import { AuthGuard } from './auth.guard';
 
 @Module({
   imports: [
@@ -16,6 +18,6 @@ import { AuditService } from './audit.service';
     BullModule.registerQueue({ name: 'audit-campaigns' }),
   ],
   controllers: [AuditController],
-  providers: [AuditService],
+  providers: [AuditService, CampaignProcessor, AuthGuard],
 })
 export class AppModule {}
