@@ -9,10 +9,13 @@ datasource db {
 
 model IdentitySnapshot {
   id           Int      @id @default(autoincrement())
-  principal    String   @unique
+  principal    String
   systemName   String   // AWS, Okta, ERP, GitHub
   roles        String   // comma-separated roles
   daysInactive Int      @default(0)
   riskFlag     String   @default("NONE") // NONE | DORMANT | SOD_CONFLICT | EXCESSIVE
   status       String   @default("ACTIVE") // ACTIVE | REVOKED
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@unique([principal, systemName])
 }

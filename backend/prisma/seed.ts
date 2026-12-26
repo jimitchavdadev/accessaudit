@@ -8,7 +8,7 @@ async function main() {
   await prisma.identitySnapshot.createMany({
     data: [
       {
-        principal: 'j.doe@corp.local',
+        principal: 'j.patel@corp.local',
         systemName: 'ERP-Finance',
         roles: 'CREATE_VENDOR,APPROVE_PAYMENT',
         daysInactive: 4,
@@ -19,15 +19,15 @@ async function main() {
         principal: 'contractor-9@corp.local',
         systemName: 'AWS-Prod',
         roles: 'ADMIN_FULL',
-        daysInactive: 112,
-        riskFlag: 'DORMANT',
+        daysInactive: 124,
+        riskFlag: 'EXCESSIVE',
         status: 'ACTIVE',
       },
       {
-        principal: 's.patel@corp.local',
-        systemName: 'Okta-SSO',
-        roles: 'APP_USER',
-        daysInactive: 1,
+        principal: 's.kim@corp.local',
+        systemName: 'Okta',
+        roles: 'READ_ONLY',
+        daysInactive: 12,
         riskFlag: 'NONE',
         status: 'ACTIVE',
       },
@@ -40,4 +40,6 @@ main()
     console.error(e);
     process.exit(1);
   })
-  .finally(() => prisma.$disconnect());
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

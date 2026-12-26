@@ -3,13 +3,15 @@ services:
     image: postgres:16-alpine
     container_name: accessaudit-postgres
     environment:
-      POSTGRES_USER: accessaudit
-      POSTGRES_PASSWORD: accessaudit_dev_password
-      POSTGRES_DB: accessaudit
+      POSTGRES_USER: ${POSTGRES_USER:-accessaudit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-accessaudit_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-accessaudit}
     ports:
       - "16104:5432"
+    volumes:
+      - aa_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U accessaudit -d accessaudit"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-accessaudit} -d ${POSTGRES_DB:-accessaudit}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -24,3 +26,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+volumes:
+  aa_pgdata:
